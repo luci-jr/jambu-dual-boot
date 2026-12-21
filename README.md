@@ -4,7 +4,7 @@
 
 <img src="theme/jambu.png?v=2" alt="Jambu Logo" width="180" />
 
-# Jambu Dual Boot
+# Jambu Duall Boot
 
 ### *Universal, Safe, Sumi-e Ink-Themed UEFI Boot Selector for Linux & Windows*
 

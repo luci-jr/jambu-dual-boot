@@ -8,7 +8,11 @@
 
 ### *Universal, Safe, Sumi-e Ink-Themed UEFI Boot Selector for Linux & Windows*
 
-**[🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)**
+<p>
+  <a href="README.md"><img src="https://img.shields.io/badge/LANG-ENGLISH-0969DA?style=for-the-badge&logo=googletranslate&logoColor=white" alt="English" /></a>
+  &nbsp;
+  <a href="README.pt-BR.md"><img src="https://img.shields.io/badge/LANG-PORTUGU%C3%8AS%20(BR)-24292F?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Português (BR)" /></a>
+</p>
 
 [![CI](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml)
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)

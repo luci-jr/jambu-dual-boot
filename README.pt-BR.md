@@ -10,7 +10,7 @@
 
 **[🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)**
 
-[![CI](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml)
+[![CI](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml)
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)
 [![Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
 [![Resolution](https://img.shields.io/badge/Resolution-Full%20HD%20%7C%20Ultrawide-8A2BE2?style=for-the-badge&logo=target&logoColor=white)](#)
@@ -63,7 +63,7 @@ Se tu usas dual-boot no dia a dia, conheces bem essa frustração: investes em h
 2. 🔒 **Blindado Contra o Windows Update (Jambu Boot Guard):** Serviço `jambu-boot-guard.service` monitora e restaura a ordem de boot na NVRAM + cópia de contingência em `/EFI/BOOT/BOOTX64.EFI`.
 3. ⏳ **Sem Boot Afobado (`timeout 0`):** Aguarda tua seleção manual indefinidamente.
 4. 🔍 **Multi-Distro Plug-and-Play (`auto-setup.sh`):** Escaneia a partição EFI e gera o `refind.conf` sob medida.
-5. 📦 **Isolamento Total na Partição ESP:** Instalado em `/boot/efi/EFI/jambu-duall-boot/`. Nenhum arquivo do Windows ou Linux é sobrescrito.
+5. 📦 **Isolamento Total na Partição ESP:** Instalado em `/boot/efi/EFI/jambu-dual-boot/`. Nenhum arquivo do Windows ou Linux é sobrescrito.
 
 <div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
 
@@ -72,7 +72,7 @@ Se tu usas dual-boot no dia a dia, conheces bem essa frustração: investes em h
 ## 📂 Estrutura do Projeto
 
 ```text
-jambu-duall-boot/
+jambu-dual-boot/
 ├── auto-setup.sh        # Motor de auto-discovery de SOs e gerador de configuração
 ├── install.sh           # Instalador universal seguro (multi-distro)
 ├── install-windows.bat  # Instalador Windows 10/11

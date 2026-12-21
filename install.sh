@@ -7,7 +7,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DIR_NAME="jambu-duall-boot"
+TARGET_DIR_NAME="jambu-dual-boot"
 
 # Cores do terminal
 GREEN='\033[0;32m'
@@ -105,8 +105,8 @@ echo -e "  [+] Binário UEFI rEFInd: ${CYAN}${REFIND_BIN}${NC}"
 
 # 3. Backup de Segurança do Estado Anterior
 echo -e "\n${GREEN}[3/6] Criando backup de segurança da instalação anterior...${NC}"
-BACKUP_BASE="${SUDO_USER:+/home/$SUDO_USER/.local/share/jambu-duall-boot/backups}"
-BACKUP_BASE="${BACKUP_BASE:-/var/backups/jambu-duall-boot}"
+BACKUP_BASE="${SUDO_USER:+/home/$SUDO_USER/.local/share/jambu-dual-boot/backups}"
+BACKUP_BASE="${BACKUP_BASE:-/var/backups/jambu-dual-boot}"
 BACKUP_DIR="${BACKUP_BASE}/jambu-backup-$(date +%Y%m%d_%H%M%S)"
 if [[ -d "${TARGET_DIR}" ]]; then
     mkdir -p "${BACKUP_DIR}"

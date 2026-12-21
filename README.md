@@ -10,7 +10,7 @@
 
 **[🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)**
 
-[![CI](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml)
+[![CI](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-dual-boot/actions/workflows/ci.yml)
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)
 [![Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
 [![Resolution](https://img.shields.io/badge/Resolution-Full%20HD%20%7C%20Ultrawide-8A2BE2?style=for-the-badge&logo=target&logoColor=white)](#)
@@ -66,7 +66,7 @@ If you dual-boot Linux and Windows every day, you know the pain of stock GRUB:
 2. **Protected Against Windows Update (Jambu Boot Guard):** A lightweight systemd service (`jambu-boot-guard.service`) verifies NVRAM boot order on every boot and restores Jambu if Windows Update promotes itself. A fallback copy is also placed at `/EFI/BOOT/BOOTX64.EFI`.
 3. **Zero Rushed Boots (`timeout 0`):** Waits patiently for you to press `Enter`.
 4. **Multi-Distro Auto-Discovery:** `auto-setup.sh` scans your EFI partition and generates `refind.conf` tailored to your installed operating systems and native resolution.
-5. **Strict ESP Isolation:** Installed inside `/boot/efi/EFI/jambu-duall-boot/`. Never overwrites Windows or distro bootloader files.
+5. **Strict ESP Isolation:** Installed inside `/boot/efi/EFI/jambu-dual-boot/`. Never overwrites Windows or distro bootloader files.
 
 <p align="right"><a href="#readme-top">▲ Back to top</a></p>
 
@@ -76,7 +76,7 @@ If you dual-boot Linux and Windows every day, you know the pain of stock GRUB:
 ## Project Structure
 
 ```text
-jambu-duall-boot/
+jambu-dual-boot/
 ├── auto-setup.sh        # OS auto-discovery & config generator
 ├── install.sh           # Safe universal installer (multi-distro Linux)
 ├── install-windows.bat  # Windows 10/11 installer (Run as Administrator)

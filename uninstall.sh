@@ -13,7 +13,7 @@ for candidate in "/boot/efi" "/efi" "/boot/EFI" "/boot"; do
     fi
 done
 
-TARGET_DIR="${ESP_MOUNT}/EFI/jambu-duall-boot"
+TARGET_DIR="${ESP_MOUNT}/EFI/jambu-dual-boot"
 LEGACY_DIR="${ESP_MOUNT}/EFI/nexus-duall-boot"
 
 # Cores

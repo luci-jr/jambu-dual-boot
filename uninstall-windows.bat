@@ -21,7 +21,7 @@ if %errorLevel% neq 0 (
 )
 
 set ESP_DRIVE=S:
-set TARGET_DIR=%ESP_DRIVE%\EFI\jambu-duall-boot
+set TARGET_DIR=%ESP_DRIVE%\EFI\jambu-dual-boot
 set LEGACY_DIR=%ESP_DRIVE%\EFI\nexus-duall-boot
 
 echo [*] Restaurando o Windows Boot Manager original...

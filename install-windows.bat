@@ -23,7 +23,7 @@ if %errorLevel% neq 0 (
 
 set SCRIPT_DIR=%~dp0
 set ESP_DRIVE=S:
-set TARGET_DIR=%ESP_DRIVE%\EFI\jambu-duall-boot
+set TARGET_DIR=%ESP_DRIVE%\EFI\jambu-dual-boot
 
 echo [+] Permissoes de Administrador confirmadas.
 echo [*] Montando particao EFI do sistema em %ESP_DRIVE%...
@@ -52,7 +52,7 @@ xcopy /s /e /y "%SCRIPT_DIR%theme\*" "%TARGET_DIR%\theme\" >nul
 :: 5. Copia e ajusta a configuracao
 echo [*] Configurando refind.conf para caminhos da particao EFI...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-    "(Get-Content '%SCRIPT_DIR%refind.conf') -replace '/EFI/BOOT/theme', '/EFI/jambu-duall-boot/theme' | Set-Content '%TARGET_DIR%\refind.conf'"
+    "(Get-Content '%SCRIPT_DIR%refind.conf') -replace '/EFI/BOOT/theme', '/EFI/jambu-dual-boot/theme' | Set-Content '%TARGET_DIR%\refind.conf'"
 
 :: 6. Faz backup da configuracao anterior do BCD
 echo [*] Criando ponto de restauracao no BCD do Windows...
@@ -60,12 +60,12 @@ bcdedit /export "%SCRIPT_DIR%bcd_backup_jambu.bcd" >nul 2>&1
 
 :: 7. Registra Jambu Dual Boot como Boot Manager principal
 echo [*] Registrando Jambu Dual Boot no gerenciador UEFI da placa-mae...
-bcdedit /set {bootmgr} path \EFI\jambu-duall-boot\refind_x64.efi >nul
+bcdedit /set {bootmgr} path \EFI\jambu-dual-boot\refind_x64.efi >nul
 if %errorLevel% neq 0 (
     echo [-] Alerta ao atualizar {bootmgr} via BCD. Tentando criar entrada dedicada...
     for /f "tokens=2 delims={}" %%i in ('bcdedit /copy {bootmgr} /d "Jambu Dual Boot"') do set NEW_GUID={%%i}
     if defined NEW_GUID (
-        bcdedit /set %NEW_GUID% path \EFI\jambu-duall-boot\refind_x64.efi >nul
+        bcdedit /set %NEW_GUID% path \EFI\jambu-dual-boot\refind_x64.efi >nul
         bcdedit /set {fwbootmgr} displayorder %NEW_GUID% /addfirst >nul
     )
 )

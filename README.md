@@ -6,8 +6,11 @@
 
 # Jambu Dual Boot
 
-### *Seletor de Boot UEFI Universal, Seguro e Estilizado em Estética Oriental Nanquim (Sumi-e) para Linux & Windows*
+### *Universal, Safe, Sumi-e Ink-Themed UEFI Boot Selector for Linux & Windows*
 
+**[🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)**
+
+[![CI](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml/badge.svg)](https://github.com/luci-jr/jambu-duall-boot/actions/workflows/ci.yml)
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)
 [![Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
 [![Resolution](https://img.shields.io/badge/Resolution-Full%20HD%20%7C%20Ultrawide-8A2BE2?style=for-the-badge&logo=target&logoColor=white)](#)
@@ -19,199 +22,114 @@
 
 ---
 
-> 💻 **Compatibilidade Universal:** Funciona nativamente com **Windows 10/11** e qualquer distribuição Linux moderna (**Ubuntu**, **Fedora**, **CachyOS**, **Arch Linux**, **Linux Mint**, **Pop!_OS**, **Debian**).
+> **Universal Compatibility:** Works natively with **Windows 10/11** and modern Linux distributions (**Ubuntu**, **Fedora**, **CachyOS**, **Arch Linux**, **Linux Mint**, **Pop!_OS**, **Debian**).
 
 ---
 
-## 🧭 Índice Rápido de Navegação
+## Quick Navigation
 
-| Seção | Conteúdo & Foco |
+| Section | Focus |
 | :--- | :--- |
-| [💡 A Ideia, a Origem & a Dor Real](#-a-ideia-a-origem--a-dor-real) | O fim do GRUB feioso e o nascimento da estética Sumi-e |
-| [🎯 Pilares de Engenharia & Blindagem](#-pilares-de-engenharia-e-blindagem) | Handoff seguro, Boot Guard, timeout zero e isolamento |
-| [📂 Estrutura do Projeto](#-estrutura-do-projeto) | Mapa completo dos scripts, assets Nanquim e configs |
-| [🚀 Como Usar](#-como-usar) | Trilha em 3 passos: VM QEMU, Auto-Discovery e Deploy |
-| [🔄 Como Desinstalar com Segurança](#-como-desinstalar-com-segurança) | Limpeza atômica da NVRAM e restauração do estado original |
-| [👨‍💻 Desenvolvedor & Arquiteto](#autor) | Perfil do autor, manifesto profissional e canais de contato |
-
-<div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
+| [Why Jambu Dual Boot?](#why) | Replacing dated GRUB screens with calm Sumi-e design |
+| [Engineering Pillars](#pillars) | Safe UEFI handoff, Boot Guard, `timeout 0`, ESP isolation |
+| [Project Structure](#structure) | Scripts, configs, and Sumi-e visual assets |
+| [Usage](#usage) | Safe preview (QEMU VM / Web / Live USB), install, and uninstall |
+| [Author](#author) | Profile and links |
 
 ---
 
-## 💡 A Ideia, a Origem & a Dor Real
+<a id="why"></a>
+## Why Jambu Dual Boot?
 
-Se tu usas dual-boot no dia a dia, conheces bem essa frustração: tu investes em hardware moderno, tela de alta fidelidade (Full HD, 2K ou Ultrawide), teclado mecânico e ambiente de desenvolvimento impecável... **mas ao ligar a máquina, a primeira coisa que aparece é aquela tela feiosa e crua do GRUB padrão**.
+If you dual-boot Linux and Windows every day, you know the pain of stock GRUB:
 
-### ⚠️ A Dor do GRUB Tradicional
+- **Outdated Visuals & Stretched Resolution:** Low-res 800x600/1024x768 text stretched across modern Full HD or Ultrawide displays.
+- **Rushed Auto-Boot:** Leaving for coffee only to return to the wrong OS because a 5-second countdown expired.
+- **Fear of Updates Breaking Boot:** Kernel upgrades or Windows cumulative updates overwriting NVRAM boot order.
 
-* 🖥️ **Estética Ultrapassada e Imagem Esticada:**  
-  O GRUB tradicional parece congelado nos anos 90: texto monocromático serrilhado, proporções esticadas em monitores modernos (renderizando em 800x600 ou 1024x768 deformado), poluição de linhas de terminal e zero polimento visual. **Simplesmente não dá mais para aceitar essa experiência toda vez que se liga a máquina.**
-* ⏳ **O Inconveniente do "Boot Afobado":**  
-  Tu ligas o PC, vais até a cozinha pegar um café ou uma água, e quando voltas à bancada o GRUB já deu boot sozinho no sistema errado só porque um contador arbitrário de 5 ou 10 segundos esgotou.
-* 💥 **Instabilidade e Medo Constante de Quebras:**  
-  Basta um `apt upgrade` atualizar o kernel ou o Windows Update instalar um patch cumulativo para surgir o receio de o bootloader quebrar, a ordem da NVRAM ser sequestrada pelo Windows ou a partição EFI ficar desconfigurada.
-
----
-
-### ✨ A Ideia de Criação: Elegância Visual com Blindagem de Engenharia
-
-O **Jambu Dual Boot** nasceu para transformar o ritual diário de ligar a máquina em uma experiência de alta classe, calma e sobriedade técnica:
-
-* 🎨 **Estética Zen em Nanquim (Sumi-e):** Uma tela limpa, com contraste harmônico, wallpaper artístico em alta definição e ícones caligráficos desenhados sob medida para cada sistema operacional.
-* 🖥️ **Resolução Nativa Sem Distorção:** Renderização direta em 1080p Full HD e Ultrawide (2560x1080), sem borrões ou fontes esticadas.
-* ⏱️ **Tempo do Desenvolvedor (`timeout 0`):** O seletor espera pacientemente pela tua decisão manual. Pressiona `Enter` apenas quando estiveres pronto.
-* 🛡️ **Handoff Seguro (Zero Conflito com Kernels):** Em vez de tentar gerenciar kernels diretamente, o Jambu atua como um despachante visual de elite e repassa o controle para os inicializadores assinados oficiais (`shimx64.efi` e `bootmgfw.efi`). Atualizações de SO acontecem normalmente sem risco de corrupção.
-
-| O GRUB Feião Tradicional ❌ | Jambu Dual Boot (Nanquim Zen) ✅ |
+| Stock GRUB | Jambu Dual Boot (Sumi-e) |
 | :--- | :--- |
-| 🪟 Texto serrilhado e resolução esticada (800x600) | 💎 **Resolução nativa 1080p e Ultrawide 2560x1080 cristalina** |
-| 🏃‍♂️ Contagem regressiva afobada que inicia o SO errado | 🧘‍♂️ **`timeout 0`: espera tua seleção sem pressa alguma** |
-| 📋 Menus cheios de opções desnecessárias de rescue/memtest | 🎯 **Apenas teus sistemas operacionais e botões essenciais** |
-| ⬛ Visual de terminal cru e sem identidade visual | 🖌️ **Estética oriental Nanquim (Sumi-e) com ícones dedicados** |
-| ⚠️ Risco de quebra a cada update de kernel ou Windows | 🛡️ **Handoff limpo e serviço de proteção de boot (Boot Guard)** |
+| Stretched low-resolution text (800x600) | Native **1080p Full HD & Ultrawide 2560x1080** rendering |
+| Rushed countdown booting the wrong OS | **`timeout 0`**: waits indefinitely for your selection |
+| Cluttered rescue/memtest entries | Only your OS icons and essential power actions |
+| Raw terminal look | Custom Japanese ink (**Sumi-e**) artwork and icons |
+| Fragile during kernel / Windows updates | Clean UEFI handoff + **Boot Guard** systemd protection |
 
-<div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
-
----
-
-## 🎯 Pilares de Engenharia e Blindagem
-
-1. 🛡️ **Blindado Contra Atualizações de Kernel (Handoff UEFI Seguro):**
-   * O Jambu Dual Boot atua como um despachante UEFI de alto nível. Ele **não carrega kernels diretamente**.
-   * Ele delega a execução diretamente para o inicializador oficial da tua distribuição (`shimx64.efi`, `grubx64.efi` ou `systemd-bootx64.efi`).
-   * Quando tu rodas `apt upgrade`, `dnf update` ou `pacman -Syu` e o kernel é atualizado, o GRUB/loader interno da distro recompila suas configurações normalmente. **O Jambu Dual Boot continua funcionando perfeitamente sem quebras**.
-
-2. 🔒 **Blindado Contra o Windows Update (Jambu Boot Guard):**
-   * Um serviço leve do systemd (`jambu-boot-guard.service`) monitora o estado da NVRAM a cada boot. Se uma atualização do Windows tentar colocar o "Windows Boot Manager" como prioritário, o Jambu restaura a ordem de boot automaticamente.
-   * Cópia de contingência registrada em `/EFI/BOOT/BOOTX64.EFI` para imunidade caso a placa-mãe sofra reset de NVRAM/CMOS.
-
-3. ⏳ **Sem Boot Afobado (`timeout 0`):**
-   * O computador aguarda tua seleção manual indefinidamente. Sem contadores regressivos indesejados.
-
-4. 🔍 **Multi-Distro Plug-and-Play com Auto-Discovery:**
-   * O motor `auto-setup.sh` escaneia a partição EFI em busca de qualquer sistema operacional instalado e gera o `refind.conf` sob medida com ícones em estilo caligráfico nanquim.
-
-5. 📦 **Isolamento Total na Partição ESP:**
-   * Instalado no diretório dedicado `/boot/efi/EFI/jambu-duall-boot/`. Nenhum arquivo do Windows ou da tua distribuição é sobrescrito ou danificado.
-
-<div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
+<p align="right"><a href="#readme-top">▲ Back to top</a></p>
 
 ---
 
-## 📂 Estrutura do Projeto
+<a id="pillars"></a>
+## Engineering Pillars
+
+1. **Resilient to Kernel Upgrades (Safe UEFI Handoff):** Jambu Dual Boot does **not** load kernels directly. It delegates cleanly to each OS's official signed loader (`shimx64.efi`, `grubx64.efi`, `systemd-bootx64.efi`, or `bootmgfw.efi`), so `apt upgrade`, `dnf update`, and `pacman -Syu` continue to work without breaking the boot menu.
+2. **Protected Against Windows Update (Jambu Boot Guard):** A lightweight systemd service (`jambu-boot-guard.service`) verifies NVRAM boot order on every boot and restores Jambu if Windows Update promotes itself. A fallback copy is also placed at `/EFI/BOOT/BOOTX64.EFI`.
+3. **Zero Rushed Boots (`timeout 0`):** Waits patiently for you to press `Enter`.
+4. **Multi-Distro Auto-Discovery:** `auto-setup.sh` scans your EFI partition and generates `refind.conf` tailored to your installed operating systems and native resolution.
+5. **Strict ESP Isolation:** Installed inside `/boot/efi/EFI/jambu-duall-boot/`. Never overwrites Windows or distro bootloader files.
+
+<p align="right"><a href="#readme-top">▲ Back to top</a></p>
+
+---
+
+<a id="structure"></a>
+## Project Structure
 
 ```text
 jambu-duall-boot/
-├── auto-setup.sh        # Motor de auto-discovery de SOs e gerador de configuração
-├── install.sh           # Instalador universal seguro (multi-distro)
-├── uninstall.sh         # Desinstalador seguro com restauração do estado original
-├── test-vm.sh           # Simulador visual em máquina virtual (QEMU 100% isolado)
-├── refind.conf          # Configuração cirúrgica de boot e tema
-├── refind_x64.efi       # Binário oficial x86_64 do motor de boot
-├── README.md            # Documentação técnica e operacional
-├── docs/assets/         # Assets visuais da documentação e branding
-│   ├── jambu_logo.png   # Logo oficial do projeto
-│   └── profile-card.png # Card executivo do desenvolvedor
-└── theme/               # Assets visuais exclusivos em Nanquim (Sumi-e)
-    ├── jambu.png        # Ícone oficial em estética Nanquim (Sumi-e)
-    └── nanquim/
-        ├── background/  # Wallpaper oficial em alta definição
-        │   └── background.png
-        ├── ui/          # Indicadores de seleção com pincelada inclinada e glow
-        │   ├── selection-big.png
-        │   └── selection-small.png
-        ├── icons/       # Botões de utilitários (Desligar, Reiniciar, Firmware, Sair)
-        │   ├── func_shutdown.png
-        │   ├── func_reset.png
-        │   ├── func_firmware.png
-        │   └── func_exit.png
-        └── os/          # Ícones estilizados das distros (Ubuntu, Fedora, Arch, Mint, etc.) e Windows
-            ├── ubuntu.png
-            ├── windows.png
-            ├── fedora.png
-            ├── arch.png
-            ├── debian.png
-            ├── cachyos.png
-            ├── mint.png
-            └── pop.png
+├── auto-setup.sh        # OS auto-discovery & config generator
+├── install.sh           # Safe universal installer (multi-distro Linux)
+├── install-windows.bat  # Windows 10/11 installer (Run as Administrator)
+├── uninstall.sh         # Safe Linux uninstaller with NVRAM cleanup
+├── uninstall-windows.bat# Safe Windows uninstaller
+├── test-vm.sh / .bat    # Isolated QEMU visual simulator
+├── create-live-usb.sh / .bat # Real-hardware Live USB tester
+├── preview-theme.html   # Instant browser theme preview (keyboard navigation)
+├── refind.conf          # rEFInd configuration and theme rules
+├── refind_x64.efi       # Official x86_64 rEFInd binary
+├── .github/workflows/ci.yml # Automated CI checks
+├── docs/assets/         # Branding & documentation assets
+└── theme/nanquim/       # Sumi-e background, selection UI, utility & OS icons
 ```
 
-<div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
+<p align="right"><a href="#readme-top">▲ Back to top</a></p>
 
 ---
 
-## 🚀 Como Usar
+<a id="usage"></a>
+## Usage
 
-### 🧪 1. Testar no Simulador (100% Seguro, sem tocar no disco)
+### 1. Preview Safely (No Disk Changes)
 
-Valide a interface, proporções e navegação com a mesma fidelidade antes de tocar em qualquer partição:
+- **Windows:**
+  - Double-click `test-vm.bat` for an isolated QEMU VM (offers one-click install via `winget` if missing).
+  - Double-click `preview-theme.html` for instant browser preview with keyboard navigation (`← / → / ↑ / ↓`).
+  - Run `create-live-usb.bat` with a FAT32 USB drive to test on real hardware via `F12`.
+- **Linux:**
+  - `bash test-vm.sh` — isolated QEMU VM preview.
+  - Open `preview-theme.html` in any browser.
+  - `bash create-live-usb.sh` — create a Live USB tester.
 
-#### 🪟 No Windows (Com a mesma facilidade do Linux):
-* **Opção 1 — Máquina Virtual QEMU (1 Clique):**  
-  Dê um duplo clique no arquivo:
-  ```cmd
-  test-vm.bat
-  ```
-  *(Se você não tiver o QEMU instalado, o próprio script oferece instalação automática em 1 clique via winget e abre a janela da VM imediatamente).*
+### 2. Install
 
-* **Opção 2 — Simulador Web Instantâneo (Zero Instalação):**  
-  Dê um duplo clique no arquivo:
-  ```text
-  preview-theme.html
-  ```
-  Abre diretamente no navegador padrão (Edge, Chrome, Firefox) em tela cheia com **navegação real por teclado** (`← / → / ↑ / ↓`), seleção de sistemas operacionais e botões de utilitários.
-
-* **Opção 3 — Teste em Pendrive Real (Live USB):**  
-  Insira um pendrive formatado em FAT32 e execute:
-  ```cmd
-  create-live-usb.bat
-  ```
-  Reinicie o PC, pressione **F12** e teste no monitor real sem modificar o disco rígido.
-
-#### 🐧 No Linux:
-* **Opção 1 — Simulador em VM QEMU:**
+- **Windows 10/11:** Right-click `install-windows.bat` → **Run as Administrator**.
+- **Linux:**
   ```bash
-  bash test-vm.sh
-  ```
-* **Opção 2 — Simulador Web:**
-  Abra o arquivo `preview-theme.html` no seu navegador.
-* **Opção 3 — Teste em Pendrive Real (Live USB):**
-  ```bash
-  bash create-live-usb.sh
+  bash auto-setup.sh
+  sudo bash install.sh
   ```
 
----
+### 3. Uninstall
 
-### 💻 2. Instalação Definitiva no Disco
+- **Windows 10/11:** Right-click `uninstall-windows.bat` → **Run as Administrator**.
+- **Linux:** `sudo bash uninstall.sh`
 
-#### 🪟 No Windows (10 ou 11):
-Clique com o botão direito em `install-windows.bat` e selecione **"Executar como Administrador"**.  
-O instalador copia o tema isolado para a partição EFI e registra o Jambu Dual Boot na NVRAM. Quando você instalar qualquer distribuição Linux posteriormente, o Jambu já a reconhece automaticamente!
-
-#### 🐧 No Linux:
-1. Detecte sua resolução nativa e distribuições instaladas:
-   ```bash
-   bash auto-setup.sh
-   ```
-2. Instale com segurança na partição EFI e registre na NVRAM:
-   ```bash
-   sudo bash install.sh
-   ```
+<p align="right"><a href="#readme-top">▲ Back to top</a></p>
 
 ---
 
-### 🔄 3. Como Desinstalar com Segurança
-
-* **No Windows:** Clique com o botão direito em `uninstall-windows.bat` e execute como Administrador.
-* **No Linux:** `sudo bash uninstall.sh`
-
-<div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
-
----
-
-<a id="autor"></a>
-
-## 👨‍💻 Desenvolvedor & Arquiteto
+<a id="author"></a>
+## Author
 
 <div align="center">
 
@@ -221,25 +139,15 @@ O instalador copia o tema isolado para a partição EFI e registra o Jambu Dual 
 
 ### Lucivaldo Junior
 
-**Engenheiro de Software Back-end & Arquiteto de Sistemas**  
-*Belém do Pará — Amazônia, Brasil*
+**Backend & Cloud Software Engineer (Go | Java | AWS)**  
+*Belém, Pará — Amazonia, Brazil*
 
-<table border="1">
-  <tr>
-    <td align="center" width="820">
-      <br/>
-      <em>“Da disciplina operacional de mais de 15 anos nas cozinhas profissionais para a engenharia de software de alta performance: calma sob pressão, resiliência técnica e foco intransigente em entregar arquiteturas limpas, concorrentes e escaláveis.”</em>
-      <br/><br/>
-    </td>
-  </tr>
-</table>
-
-<br>
+> *“From 15+ years of operational discipline in professional kitchens to software engineering: calm under pressure, technical rigor, and relentless focus on shipping clean, lightweight, and reliable systems.”*
 
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/lucivaldojr)
 &nbsp;&nbsp;
 [![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/luci-jr)
 &nbsp;&nbsp;
-[![Portfólio](https://img.shields.io/badge/PORTFÓLIO-D97706?style=for-the-badge&logo=safari&logoColor=white)](https://portifolio.lucivaldo.cloud)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-D97706?style=for-the-badge&logo=safari&logoColor=white)](https://portifolio.lucivaldo.cloud)
 
 </div>
